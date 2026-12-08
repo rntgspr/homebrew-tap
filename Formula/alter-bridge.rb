@@ -1,8 +1,8 @@
 class AlterBridge < Formula
   desc "Durable asynchronous messaging between local LLM agent sessions"
   homepage "https://github.com/rntgspr/alter-bridge-client"
-  url "https://github.com/rntgspr/alter-bridge-client/releases/download/v0.10.1/alter-bridge-v0.10.1.zip"
-  sha256 "53462a32a4291df0466c8202a9b5291b71b82afe290f88bd1ace780b474d4664"
+  url "https://github.com/rntgspr/alter-bridge-client/releases/download/v0.12.0/alter-bridge-v0.12.0.zip"
+  sha256 "21b37087b93d25bf0fa6dde7c367513489e4a10891cc7bba8fca162e79d358f5"
 
   depends_on :macos
 
