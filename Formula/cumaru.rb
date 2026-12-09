@@ -22,12 +22,12 @@ class Cumaru < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-aarch64-apple-darwin", using: :nounzip
-      sha256 "edbc5f0e0eb340397b43687affeee8157031d784571731946d80d001a3912c9f"
+      url "https://github.com/rntgspr/cumaru/releases/download/0.15.8/cumaru-aarch64-apple-darwin", using: :nounzip
+      sha256 "b3449ce15bdae8b2ff92dcc81edce5d62d3ee59c62589db00084cc1649d4b197"
     end
     on_intel do
-      url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-x86_64-apple-darwin", using: :nounzip
-      sha256 "a0e104866bd188abdcabf5e37b8d37cab6050f85971527e802ead2be48899d3f"
+      url "https://github.com/rntgspr/cumaru/releases/download/0.15.8/cumaru-x86_64-apple-darwin", using: :nounzip
+      sha256 "e3214bad774562049aacd87adae8241a6cd5cb888eadf358874d0a3afe91ee7e"
     end
   end
 
@@ -38,16 +38,16 @@ class Cumaru < Formula
     # Pick the artifact on the installing host, before the download.
     on_arm do
       if linux_arm64_fp16?
-        url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-aarch64-unknown-linux-musl-fp16", using: :nounzip
-        sha256 "3b595a3e1f5aefa34774eb7bb6e533c002a4b8773ce73c93368b498138adec85"
+        url "https://github.com/rntgspr/cumaru/releases/download/0.15.8/cumaru-aarch64-unknown-linux-musl-fp16", using: :nounzip
+        sha256 "5bd472bbbda35e1f3da938812fddf774361156dfc87bada3b25d0247980c2e71"
       else
-        url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-aarch64-unknown-linux-musl", using: :nounzip
-        sha256 "63b41d6eaf12b10eda6a45dc09a8981693d0e4a5261120897098d5a9962e46f1"
+        url "https://github.com/rntgspr/cumaru/releases/download/0.15.8/cumaru-aarch64-unknown-linux-musl", using: :nounzip
+        sha256 "77056803c99543a1a4a5da7a93494e45ca088b838a75332ce16e7450a2df7a47"
       end
     end
     on_intel do
-      url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-x86_64-unknown-linux-musl", using: :nounzip
-      sha256 "e6f4b79bcd0b1d0e4ee77732c695a4866fa53447708259f07c6281cd3e9f4494"
+      url "https://github.com/rntgspr/cumaru/releases/download/0.15.8/cumaru-x86_64-unknown-linux-musl", using: :nounzip
+      sha256 "043b79377b38dbc60a853e78cbdd5757b436b1550e60cae1cc3068d4bb98f412"
     end
   end
 
