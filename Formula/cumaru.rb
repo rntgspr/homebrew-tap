@@ -3,14 +3,31 @@ class Cumaru < Formula
   homepage "https://github.com/rntgspr/cumaru"
   license "MIT"
 
+  FP16_FLAGS = %w[fphp asimdhp].freeze
+
+  # Report whether every Linux ARM64 core advertises FP16 (fphp and asimdhp).
+  # Any doubt (no /proc/cpuinfo, no Features line, a core without both flags,
+  # or a read error) answers false, so the formula falls back to the baseline.
+  def self.linux_arm64_fp16?
+    return false unless OS.linux?
+    return false unless Hardware::CPU.arm?
+
+    features = File.read("/proc/cpuinfo").scan(/^Features\s*:\s*(.*)$/).flatten
+    return false if features.empty?
+
+    features.all? { |flags| (FP16_FLAGS - flags.split).empty? }
+  rescue
+    false
+  end
+
   on_macos do
     on_arm do
-      url "https://github.com/rntgspr/cumaru/releases/download/0.15.4/cumaru-aarch64-apple-darwin", using: :nounzip
-      sha256 "7353ee96ed42548ed250a5daef508eb7ba2dbd400a8430f311f6bc5b2d096c30"
+      url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-aarch64-apple-darwin", using: :nounzip
+      sha256 "edbc5f0e0eb340397b43687affeee8157031d784571731946d80d001a3912c9f"
     end
     on_intel do
-      url "https://github.com/rntgspr/cumaru/releases/download/0.15.4/cumaru-x86_64-apple-darwin", using: :nounzip
-      sha256 "41bc919351d68ef35444ad60bf2e4aaf9cf5fc2e06204187791566fbaff9db25"
+      url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-x86_64-apple-darwin", using: :nounzip
+      sha256 "a0e104866bd188abdcabf5e37b8d37cab6050f85971527e802ead2be48899d3f"
     end
   end
 
@@ -18,25 +35,24 @@ class Cumaru < Formula
     depends_on "curl"
     depends_on "git"
 
+    # Pick the artifact on the installing host, before the download.
     on_arm do
-      url "https://github.com/rntgspr/cumaru/releases/download/0.15.4/cumaru-aarch64-unknown-linux-musl", using: :nounzip
-      sha256 "68328abc2195495d291035e537136822e8e681c6f86201bf111c7f9baf9cc8dd"
+      if linux_arm64_fp16?
+        url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-aarch64-unknown-linux-musl-fp16", using: :nounzip
+        sha256 "3b595a3e1f5aefa34774eb7bb6e533c002a4b8773ce73c93368b498138adec85"
+      else
+        url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-aarch64-unknown-linux-musl", using: :nounzip
+        sha256 "63b41d6eaf12b10eda6a45dc09a8981693d0e4a5261120897098d5a9962e46f1"
+      end
     end
     on_intel do
-      url "https://github.com/rntgspr/cumaru/releases/download/0.15.4/cumaru-x86_64-unknown-linux-musl", using: :nounzip
-      sha256 "03a4b97cb9c1bb52b3d504dea68f339f1dd6a0a9a4a3450a59641275edbbeedc"
+      url "https://github.com/rntgspr/cumaru/releases/download/0.15.7/cumaru-x86_64-unknown-linux-musl", using: :nounzip
+      sha256 "e6f4b79bcd0b1d0e4ee77732c695a4866fa53447708259f07c6281cd3e9f4494"
     end
   end
 
   # Install only the verified executable and block the unmanaged global installer.
   def install
-    if OS.linux? && Hardware::CPU.arm?
-      features = File.read("/proc/cpuinfo").scan(/^Features\s*:\s*(.*)$/).flatten
-      if features.empty? || features.any? { |flags| (flags.split & %w[fphp asimdhp]).size != 2 }
-        odie "Cumaru's Linux ARM64 release requires FP16 (fphp and asimdhp)."
-      end
-    end
-
     libexec.install Dir["cumaru-*"].fetch(0) => "cumaru"
     chmod 0755, libexec/"cumaru"
     (bin/"cumaru").write <<~EOS
